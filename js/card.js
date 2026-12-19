@@ -213,28 +213,28 @@
     ctx.restore();
 
     let y = drawWrappedParagraph(ctx,
-      'Terima kasih untuk kasih sayang, perhatian, dan doa yang selalu menguatkan. Mungkin aku tidak selalu pandai mengungkapkannya, tetapi aku bersyukur punya Mom.',
-      1205, { font: '27px Georgia, serif', maxWidth: 760, lineHeight: 45 });
-    y += 30;
+      'Terima kasih untuk kasih sayang, perhatian, kesabaran, dan doa yang selalu Mom berikan. Mungkin aku tidak selalu pandai mengungkapkan rasa terima kasih, atau menunjukkan betapa berartinya semua itu bagiku.',
+      1190, { font: '23px Georgia, serif', maxWidth: 770, lineHeight: 38 });
+    y += 23;
     y = drawWrappedParagraph(ctx,
-      'Semoga Mom selalu diberi kesehatan, kebahagiaan, dan hari-hari yang penuh kebaikan.',
-      y, { font: '26px Georgia, serif', maxWidth: 750, lineHeight: 43 });
+      'Aku tahu tidak semua hal harus diucapkan dengan kata-kata. Tapi hari ini, aku ingin Mom tahu bahwa aku bersyukur punya Mom. Semoga Mom selalu diberi kesehatan, kebahagiaan, ketenangan, dan banyak alasan untuk tersenyum.',
+      y, { font: '23px Georgia, serif', maxWidth: 770, lineHeight: 38 });
 
     ctx.save();
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = COLORS.roseDark;
-    ctx.font = 'italic 47px Georgia, serif';
-    ctx.fillText('Aku sayang Mom.  ♡', WIDTH / 2, 1530);
+    ctx.font = 'italic 43px Georgia, serif';
+    ctx.fillText('Aku sayang Mom.  ♡', WIDTH / 2, 1585);
     ctx.fillStyle = '#8b786f';
-    ctx.font = 'italic 27px Georgia, serif';
-    ctx.fillText('Dengan cinta,', WIDTH / 2, 1645);
+    ctx.font = 'italic 25px Georgia, serif';
+    ctx.fillText('Dengan cinta,', WIDTH / 2, 1690);
     ctx.fillStyle = COLORS.ink;
-    ctx.font = '34px Georgia, serif';
-    ctx.fillText('Guido Bryan Nugroho', WIDTH / 2, 1695);
+    ctx.font = '32px Georgia, serif';
+    ctx.fillText('Guido Bryan Nugroho', WIDTH / 2, 1740);
     ctx.restore();
 
-    drawSmallCaps(ctx, 'MADE WITH LOVE  ·  MOMENT', 1795, 15, '#9a8277', 4);
+    drawSmallCaps(ctx, 'MADE WITH LOVE  ·  MOMENT', 1825, 15, '#9a8277', 4);
     return canvas;
   }
 
