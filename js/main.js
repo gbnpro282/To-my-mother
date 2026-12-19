@@ -4,9 +4,15 @@
   const welcomeScreen = document.getElementById('welcomeScreen');
   const openExperience = document.getElementById('openExperience');
   const surpriseButton = document.getElementById('surpriseButton');
-  const surpriseStage = document.getElementById('surpriseStage');
+  const surpriseOverlay = document.getElementById('surpriseOverlay');
+  const surprisePanel = document.getElementById('surprisePanel');
+  const closeSurprise = document.getElementById('closeSurprise');
+  const surpriseScene = document.getElementById('surpriseScene');
+  const envelopeButton = document.getElementById('envelopeButton');
+  const surpriseHint = document.getElementById('surpriseHint');
   const surpriseNote = document.getElementById('surpriseNote');
   const heartRain = document.getElementById('heartRain');
+  const surprisePaperScroll = document.getElementById('surprisePaperScroll');
 
   function startExperience() {
     if (!welcomeScreen) return;
@@ -14,7 +20,6 @@
     welcomeScreen.setAttribute('aria-hidden', 'true');
     document.body.classList.add('experience-open');
   }
-
   openExperience?.addEventListener('click', startExperience);
 
   let heartRainTimer = 0;
@@ -24,8 +29,8 @@
     heartRain.replaceChildren();
     heartRain.classList.add('is-active');
 
-    // Hearts fall in a visible left-to-right cascade, then a softer return wave.
-    const lanes = [6, 16, 26, 36, 46, 56, 66, 76, 86, 96, 91, 81, 71, 61, 51, 41, 31, 21, 11, 3];
+    // A deliberate left-to-right cascade followed by a gentle return wave.
+    const lanes = [2, 98, 5, 95, 8, 92, 3, 97, 6, 94, 1, 99, 7, 93, 4, 96, 9, 91, 2, 98];
     const symbols = ['♥', '♡', '♥', '♡', '♥'];
     const stagger = 0.23;
 
@@ -39,53 +44,79 @@
       heart.style.setProperty('--delay', `${index * stagger}s`);
       heart.style.setProperty('--duration', `${4.2 + (index % 4) * 0.22}s`);
       heart.style.setProperty('--drift', `${(index % 2 ? -1 : 1) * (18 + (index % 5) * 7)}px`);
-      heart.style.setProperty('--size', `${20 + (index % 4) * 5}px`);
+      heart.style.setProperty('--size', `${16 + (index % 4) * 3}px`);
       heart.appendChild(glyph);
       heartRain.appendChild(heart);
     });
 
-    // The last heart has an individual delay and duration; keep the layer until it lands.
     heartRainTimer = window.setTimeout(() => {
       heartRain.classList.remove('is-active');
       heartRain.replaceChildren();
     }, 10000);
   }
 
-  let surpriseTimers = [];
-  function clearSurpriseTimers() {
-    surpriseTimers.forEach(window.clearTimeout);
-    surpriseTimers = [];
+  function openSurprisePanel() {
+    if (!surpriseOverlay) return;
+    surpriseOverlay.classList.add('is-open');
+    surpriseOverlay.setAttribute('aria-hidden', 'false');
+    surpriseButton?.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('surprise-modal-open');
+    window.setTimeout(() => {
+      if (surpriseScene?.classList.contains('is-letter-open')) closeSurprise?.focus();
+      else envelopeButton?.focus();
+    }, 280);
   }
 
-  surpriseButton?.addEventListener('click', () => {
-    if (!surpriseStage || surpriseStage.classList.contains('is-opening')) return;
-    clearSurpriseTimers();
-    surpriseButton.disabled = true;
-    surpriseButton.setAttribute('aria-expanded', 'true');
-    surpriseButton.innerHTML = 'Dengan sepenuh hati, untuk Mom <span aria-hidden="true">♡</span>';
-    surpriseStage.setAttribute('aria-hidden', 'false');
+  function closeSurprisePanel() {
+    if (!surpriseOverlay) return;
+    surpriseOverlay.classList.remove('is-open');
+    surpriseOverlay.setAttribute('aria-hidden', 'true');
+    surpriseButton?.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('surprise-modal-open');
+    surpriseButton?.focus();
+  }
 
-    // Three clear beats: the envelope opens, the letter unfolds, then the words appear.
-    surpriseStage.classList.add('is-opening');
-    surpriseTimers.push(window.setTimeout(startHeartRain, 380));
-    surpriseTimers.push(window.setTimeout(() => {
-      surpriseStage.classList.add('is-unfolded');
-    }, 920));
-    surpriseTimers.push(window.setTimeout(() => {
-      surpriseStage.classList.add('is-written');
-      if (surpriseNote) surpriseNote.classList.add('is-visible');
-    }, 1650));
-
-    // Bring the revealed letter into a comfortable reading position on small screens.
-    surpriseTimers.push(window.setTimeout(() => {
-      const paper = document.getElementById('surprisePaper');
-      if (window.matchMedia('(max-width: 800px)').matches && paper) {
-        paper.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-    }, 1250));
+  surpriseButton?.addEventListener('click', openSurprisePanel);
+  closeSurprise?.addEventListener('click', closeSurprisePanel);
+  surpriseOverlay?.addEventListener('click', (event) => {
+    if (event.target === surpriseOverlay) closeSurprisePanel();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && surpriseOverlay?.classList.contains('is-open')) {
+      closeSurprisePanel();
+    }
   });
 
-  // Reveal content gently as it enters view; stagger cards for a more natural rhythm.
+  let revealTimers = [];
+  function revealLetter() {
+    if (!surpriseScene || surpriseScene.classList.contains('is-opening')) return;
+    revealTimers.forEach(window.clearTimeout);
+    revealTimers = [];
+
+    envelopeButton?.setAttribute('aria-expanded', 'true');
+    if (envelopeButton) envelopeButton.disabled = true;
+    if (surpriseHint) surpriseHint.textContent = 'Amplopnya terbuka… ada pesan khusus untuk Mom. ♡';
+
+    // Beat 1: the flap opens and the sealed paper begins to slide out.
+    surpriseScene.classList.add('is-opening');
+
+    // Beat 2: the paper unfolds into a readable letter, then the words appear in order.
+    revealTimers.push(window.setTimeout(() => {
+      surpriseScene.classList.add('is-letter-open');
+      surprisePanel?.classList.add('is-letter-open');
+      if (surpriseHint) surpriseHint.textContent = 'Dari Guido, dengan sepenuh hati. ♡';
+      surprisePaperScroll?.focus({ preventScroll: true });
+    }, 900));
+
+    // Hearts begin only after the letter has unfolded, not when the panel first appears.
+    revealTimers.push(window.setTimeout(startHeartRain, 1450));
+    revealTimers.push(window.setTimeout(() => {
+      surpriseNote?.classList.add('is-visible');
+    }, 4300));
+  }
+  envelopeButton?.addEventListener('click', revealLetter);
+
+  // Reveal content gently as it enters view; stagger cards for a natural rhythm.
   const revealItems = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries, currentObserver) => {

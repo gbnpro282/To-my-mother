@@ -29,7 +29,7 @@
     <p class="eyebrow welcome-eyebrow">A LITTLE SOMETHING, MADE WITH LOVE</p>
     <h1>Untuk <em>Mom</em></h1>
     <p class="welcome-copy">Ada hal-hal yang kadang sulit diucapkan.<br>Hari ini, aku ingin menyampaikannya lewat halaman kecil ini.</p>
-    <button class="button button-dark" id="openExperience" type="button" onclick="document.getElementById('welcomeScreen').classList.add('is-hidden'); document.body.classList.add('experience-open');">Lihat halaman untuk Mom <span aria-hidden="true">↗</span></button>
+    <button class="button button-dark" id="openExperience" type="button">Lihat halaman untuk Mom <span aria-hidden="true">↗</span></button>
     <p class="welcome-note">Dibuat khusus untuk Christina Ifon</p>
   </div>
 
@@ -99,34 +99,47 @@
       <p class="eyebrow reveal">03 / ONE LAST THING</p>
       <h2 class="reveal">Mom, ada satu hal<br><em>dari hati.</em></h2>
       <p class="final-copy reveal">Ada satu pesan yang ingin kusampaikan langsung untuk Mom. Buka perlahan, ya.</p>
-      <button class="button button-rose reveal" id="surpriseButton" type="button" aria-controls="surpriseStage" aria-expanded="false">Buka kejutan <span aria-hidden="true">♡</span></button>
-
-      <div class="surprise-stage" id="surpriseStage" aria-hidden="true">
-        <div class="surprise-envelope" aria-hidden="true">
-          <span class="surprise-envelope-back"></span>
-          <span class="surprise-envelope-flap"></span>
-          <span class="surprise-envelope-front"></span>
-          <span class="surprise-envelope-seal">♡</span>
-        </div>
-        <article class="surprise-paper" id="surprisePaper" aria-label="Surat Hari Ibu untuk Mom">
-          <div class="surprise-paper-scroll" tabindex="0" aria-label="Isi surat, dapat digulir">
-            <div class="surprise-paper-inner">
-              <p class="surprise-paper-eyebrow">A LITTLE LETTER, WITH LOVE</p>
-              <div class="surprise-paper-flower" aria-hidden="true">✿</div>
-              <div class="surprise-letter-copy">
-                <p class="surprise-line" style="--line-order: 0">Selamat Hari Ibu, Mom.</p>
-                <p class="surprise-line" style="--line-order: 1">Terima kasih untuk kasih sayang, perhatian, kesabaran, dan doa yang selalu Mom berikan. Mungkin aku tidak selalu pandai mengungkapkan rasa terima kasih, atau menunjukkan betapa berartinya semua itu bagiku.</p>
-                <p class="surprise-line" style="--line-order: 2">Aku tahu tidak semua hal harus diucapkan dengan kata-kata. Tapi hari ini, aku ingin Mom tahu bahwa aku bersyukur punya Mom. Semoga Mom selalu diberi kesehatan, kebahagiaan, ketenangan, dan banyak alasan untuk tersenyum.</p>
-                <p class="surprise-line surprise-signoff" style="--line-order: 3"><em>Aku sayang Mom. ♡</em></p>
-              </div>
-              <div class="surprise-paper-signature">Dengan cinta,<br><strong>Guido Bryan Nugroho</strong></div>
-              <div class="surprise-paper-ornament" aria-hidden="true">— ✧ —</div>
-            </div>
-          </div>
-        </article>
-      </div>
-      <p class="surprise-note" id="surpriseNote" aria-live="polite">Semoga surat kecil ini bisa membuat Mom tersenyum. ♡</p>
+      <button class="button button-rose reveal" id="surpriseButton" type="button" aria-controls="surpriseOverlay" aria-expanded="false">Buka kejutan <span aria-hidden="true">♡</span></button>
     </section>
+
+    <div class="surprise-overlay" id="surpriseOverlay" aria-hidden="true">
+      <div class="surprise-panel" id="surprisePanel" role="dialog" aria-modal="true" aria-labelledby="surprisePanelTitle" tabindex="-1">
+        <button class="surprise-close" id="closeSurprise" type="button" aria-label="Tutup kejutan">×</button>
+        <div class="surprise-panel-heading" id="surprisePanelHeading">
+          <p class="surprise-panel-kicker">A LITTLE SOMETHING FOR MOM</p>
+          <h3 id="surprisePanelTitle">Ada surat kecil<br><em>khusus untuk Mom.</em></h3>
+          <p>Ketuk amplop di bawah ini untuk membukanya.</p>
+        </div>
+
+        <div class="surprise-scene" id="surpriseScene">
+          <article class="surprise-paper" id="surprisePaper" aria-label="Surat Hari Ibu untuk Mom">
+            <div class="surprise-paper-scroll" id="surprisePaperScroll" tabindex="0" aria-label="Isi surat, dapat digulir">
+              <div class="surprise-paper-inner">
+                <p class="surprise-paper-eyebrow">A LITTLE LETTER, WITH LOVE</p>
+                <div class="surprise-paper-flower" aria-hidden="true">✿</div>
+                <div class="surprise-letter-copy">
+                  <p class="surprise-line" style="--line-order: 0">Selamat Hari Ibu, Mom.</p>
+                  <p class="surprise-line" style="--line-order: 1">Terima kasih untuk kasih sayang, perhatian, kesabaran, dan doa yang selalu Mom berikan. Mungkin aku tidak selalu pandai mengungkapkan rasa terima kasih, atau menunjukkan betapa berartinya semua itu bagiku.</p>
+                  <p class="surprise-line" style="--line-order: 2">Aku tahu tidak semua hal harus diucapkan dengan kata-kata. Tapi hari ini, aku ingin Mom tahu bahwa aku bersyukur punya Mom. Semoga Mom selalu diberi kesehatan, kebahagiaan, ketenangan, dan banyak alasan untuk tersenyum.</p>
+                  <p class="surprise-line surprise-signoff" style="--line-order: 3"><em>Aku sayang Mom. ♡</em></p>
+                </div>
+                <div class="surprise-paper-signature">Dengan cinta,<br><strong>Guido Bryan Nugroho</strong></div>
+                <div class="surprise-paper-ornament" aria-hidden="true">— ✧ —</div>
+              </div>
+            </div>
+          </article>
+
+          <button class="surprise-envelope" id="envelopeButton" type="button" aria-label="Ketuk untuk membuka amplop dan membaca surat" aria-expanded="false">
+            <span class="surprise-envelope-back" aria-hidden="true"></span>
+            <span class="surprise-envelope-flap" aria-hidden="true"></span>
+            <span class="surprise-envelope-front" aria-hidden="true"></span>
+            <span class="surprise-envelope-seal" aria-hidden="true">♡</span>
+          </button>
+        </div>
+        <p class="surprise-hint" id="surpriseHint" aria-live="polite">Sentuh amplopnya, Mom. Ada pesan kecil di dalamnya. ♡</p>
+        <p class="surprise-note" id="surpriseNote" aria-live="polite">Semoga surat kecil ini bisa membuat Mom tersenyum. ♡</p>
+      </div>
+    </div>
 
     <section class="card-section" id="save-card">
       <div class="card-section-inner section-wrap">
