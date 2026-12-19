@@ -29,6 +29,9 @@ button { font: inherit; }
 /* Welcome screen */
 .welcome-screen { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 22px; text-align: center; background: radial-gradient(ellipse at 50% 44%, #fffaf5 0%, #f7eae4 55%, #eddbd5 100%); transition: opacity .85s ease, visibility .85s ease, transform .85s ease; overflow: hidden; }
 .welcome-screen.is-hidden { opacity: 0; visibility: hidden; transform: scale(1.025); pointer-events: none; }
+/* Keep decorative layers from intercepting taps on the welcome button. */
+.welcome-orbit, .welcome-flower { pointer-events: none; }
+.welcome-screen .button { position: relative; z-index: 3; pointer-events: auto; cursor: pointer; }
 .welcome-orbit { position: absolute; width: min(72vw, 620px); aspect-ratio: 1; border: 1px solid rgba(189,120,132,.18); border-radius: 50%; }
 .orbit-two { width: min(92vw, 800px); border-color: rgba(199,163,110,.17); }
 .welcome-flower { width: 74px; height: 74px; margin-bottom: 22px; animation: float 5s ease-in-out infinite; filter: drop-shadow(0 12px 16px rgba(160,92,108,.16)); }

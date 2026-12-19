@@ -9,10 +9,16 @@
   const surpriseButton = document.getElementById('surpriseButton');
   const surpriseNote = document.getElementById('surpriseNote');
 
-  openExperience?.addEventListener('click', () => {
+  function startExperience() {
+    if (!welcomeScreen) return;
     welcomeScreen.classList.add('is-hidden');
+    welcomeScreen.setAttribute('aria-hidden', 'true');
     document.body.classList.add('experience-open');
-  });
+  }
+
+  // The inline fallback on the welcome button also supports a tap if this
+  // external script is delayed or unavailable on a freshly deployed Pages site.
+  openExperience?.addEventListener('click', startExperience);
 
   function openLetter() {
     envelopeButton.classList.add('is-open');
@@ -44,9 +50,13 @@
   });
 
   surpriseButton?.addEventListener('click', () => {
-    surpriseNote.classList.add('is-visible');
+    if (surpriseNote) {
+      surpriseNote.classList.add('is-visible');
+      surpriseNote.textContent = 'Peluk virtual terkirim untuk Mom. Semoga hari ini terasa hangat. ♡';
+    }
     surpriseButton.textContent = 'Peluk terkirim ♡';
     surpriseButton.disabled = true;
+    surpriseButton.setAttribute('aria-pressed', 'true');
     surpriseButton.style.opacity = '.82';
   });
 
