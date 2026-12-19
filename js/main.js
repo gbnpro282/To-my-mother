@@ -64,7 +64,7 @@
     window.setTimeout(() => {
       if (surpriseScene?.classList.contains('is-letter-open')) closeSurprise?.focus();
       else envelopeButton?.focus();
-    }, 280);
+    }, 680);
   }
 
   function closeSurprisePanel() {
@@ -97,22 +97,28 @@
     if (envelopeButton) envelopeButton.disabled = true;
     if (surpriseHint) surpriseHint.textContent = 'Amplopnya terbuka… ada pesan khusus untuk Mom. ♡';
 
-    // Beat 1: the flap opens and the sealed paper begins to slide out.
+    // The reveal is paced as three distinct beats: seal, envelope, then unfolding paper.
     surpriseScene.classList.add('is-opening');
 
-    // Beat 2: the paper unfolds into a readable letter, then the words appear in order.
+    revealTimers.push(window.setTimeout(() => {
+      surpriseScene.classList.add('is-unfolding');
+    }, 620));
+
     revealTimers.push(window.setTimeout(() => {
       surpriseScene.classList.add('is-letter-open');
       surprisePanel?.classList.add('is-letter-open');
       if (surpriseHint) surpriseHint.textContent = 'Dari Guido, dengan sepenuh hati. ♡';
-      surprisePaperScroll?.focus({ preventScroll: true });
-    }, 900));
+      if (surprisePaperScroll) {
+        surprisePaperScroll.scrollTop = 0;
+        surprisePaperScroll.focus({ preventScroll: true });
+      }
+    }, 1450));
 
-    // Hearts begin only after the letter has unfolded, not when the panel first appears.
-    revealTimers.push(window.setTimeout(startHeartRain, 1450));
+    // The hearts arrive after the paper has opened and the message has begun to appear.
+    revealTimers.push(window.setTimeout(startHeartRain, 3150));
     revealTimers.push(window.setTimeout(() => {
       surpriseNote?.classList.add('is-visible');
-    }, 4300));
+    }, 5200));
   }
   envelopeButton?.addEventListener('click', revealLetter);
 

@@ -5,8 +5,10 @@ Website ucapan Hari Ibu untuk Mom (Christina Ifon), dari Guido Bryan Nugroho. Di
 ## Fitur
 
 - Landing page dan bagian apresiasi tanpa foto pribadi.
-- Bagian kejutan dengan dua langkah: tombol **Buka kejutan** membuka panel, lalu Mom mengetuk amplop di panel untuk membuka surat.
-- Animasi amplop 3D, kertas yang keluar dan terbentang, teks surat yang muncul bertahap, serta hujan hati setelah surat terbuka.
+- Bagian kejutan dua langkah: tombol **Buka kejutan** membuka panel, lalu Mom mengetuk amplop untuk membuka surat.
+- Animasi amplop 3D, segel yang terlepas, kertas yang meluncur keluar dan terbentang, serta tulisan yang muncul bertahap.
+- Interaksi lebih halus pada tombol, navigasi, kartu apresiasi, amplop, dan pratinjau kartu.
+- Hujan hati dimulai setelah surat terbuka.
 - Kartu ucapan PNG portrait 9:16 beresolusi 1080 × 1920.
 
 ## Publikasi di GitHub Pages
@@ -16,4 +18,4 @@ Website ucapan Hari Ibu untuk Mom (Christina Ifon), dari Guido Bryan Nugroho. Di
 3. Buka **Settings → Pages**.
 4. Pilih **Deploy from a branch**, branch `main`, folder `/(root)`, lalu simpan.
 
-Website menggunakan HTML, CSS, dan JavaScript statis; tidak membutuhkan backend.
+Website menggunakan HTML, CSS, dan JavaScript statis; tidak membutuhkan backend. Animasi mengikuti pengaturan *reduced motion* perangkat untuk aksesibilitas.
