@@ -53,29 +53,33 @@
   function startHeartRain() {
     if (!heartRain) return;
 
-    // Clear any old hearts before starting a fresh, one-by-one cascade.
+    // Start each heart separately so Mom can clearly see the falling sequence.
+    // The positions sweep across the screen, then return in the opposite direction.
     heartRain.replaceChildren();
     heartRain.classList.add('is-active');
 
-    const positions = [7, 19, 31, 43, 55, 67, 79, 91, 13, 25, 37, 49, 61, 73, 85, 97,
-      4, 16, 28, 40, 52, 64, 76, 88];
+    const positions = [8, 25, 42, 59, 76, 93, 84, 67, 50, 33, 16, 5, 14, 38, 62, 86];
     const symbols = ['♥', '♡', '♥', '♡'];
+    const interval = 0.46;
 
     positions.forEach((position, index) => {
       const heart = document.createElement('span');
       heart.className = 'falling-heart';
       heart.textContent = symbols[index % symbols.length];
+      heart.setAttribute('aria-hidden', 'true');
       heart.style.left = `${position}%`;
-      heart.style.setProperty('--delay', `${index * 0.13}s`);
-      heart.style.setProperty('--duration', `${3.9 + (index % 4) * 0.35}s`);
-      heart.style.setProperty('--drift', `${(index % 2 === 0 ? 1 : -1) * (18 + (index % 5) * 9)}px`);
-      heart.style.setProperty('--size', `${22 + (index % 4) * 7}px`);
+      heart.style.setProperty('--delay', `${index * interval}s`);
+      heart.style.setProperty('--duration', '4.15s');
+      heart.style.setProperty('--drift', `${(index % 2 === 0 ? 1 : -1) * (18 + (index % 4) * 8)}px`);
+      heart.style.setProperty('--size', `${25 + (index % 3) * 6}px`);
       heartRain.appendChild(heart);
 
       heart.addEventListener('animationend', () => heart.remove(), { once: true });
     });
 
-    window.setTimeout(() => heartRain.classList.remove('is-active'), 7200);
+    // Last heart starts after 6.9 seconds and needs another 4.15 seconds to fall.
+    // Keep the overlay visible until the complete sequence has finished.
+    window.setTimeout(() => heartRain.classList.remove('is-active'), 11800);
   }
 
   surpriseButton?.addEventListener('click', () => {
