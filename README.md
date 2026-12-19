@@ -9,7 +9,7 @@ Website ucapan Hari Ibu untuk Mom (Christina Ifon), dari Guido Bryan Nugroho. Di
 - Animasi amplop 3D, segel yang terlepas, kertas yang meluncur keluar dan terbentang, serta tulisan yang muncul bertahap.
 - Interaksi lebih halus pada tombol, navigasi, kartu apresiasi, amplop, dan pratinjau kartu.
 - Hujan hati dimulai setelah surat terbuka.
-- Kartu ucapan PNG portrait 9:16 beresolusi 1080 × 1920.
+- Kartu ucapan PNG portrait 9:16 beresolusi 1080 × 1920, dengan teks diperbesar, paragraf rata kiri, dan pratinjau tanpa efek 3D yang mengaburkan tulisan.
 
 ## Publikasi di GitHub Pages
 
