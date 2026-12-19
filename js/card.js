@@ -101,13 +101,19 @@
     ctx.restore();
   }
 
-  function drawWrappedParagraph(ctx, text, y, options = {}) {
-    const { font = '30px Georgia, serif', color = COLORS.muted, maxWidth = 730, lineHeight = 49 } = options;
+  function drawBodyParagraph(ctx, text, y, options = {}) {
+    const {
+      font = '32px Georgia, serif',
+      color = COLORS.muted,
+      x = 130,
+      maxWidth = 820,
+      lineHeight = 48
+    } = options;
     ctx.save();
     ctx.font = font;
     ctx.fillStyle = color;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
     const words = text.split(/\s+/);
     const lines = [];
     let line = '';
@@ -121,7 +127,7 @@
       }
     });
     if (line) lines.push(line);
-    lines.forEach((item, index) => ctx.fillText(item, WIDTH / 2, y + index * lineHeight));
+    lines.forEach((item, index) => ctx.fillText(item, x, y + index * lineHeight));
     ctx.restore();
     return y + lines.length * lineHeight;
   }
@@ -190,51 +196,54 @@
       ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
     });
 
-    drawSmallCaps(ctx, '22 DESEMBER  ·  HARI IBU', 445, 21, '#947c70', 5.5);
-    drawSmallCaps(ctx, 'SELAMAT', 625, 29, COLORS.roseDark, 10);
+    // The typography is intentionally larger and the paragraphs are left-aligned
+    // so the card remains readable on a phone as well as at full 1080px resolution.
+    drawSmallCaps(ctx, '22 DESEMBER  ·  HARI IBU', 265, 22, '#947c70', 5.5);
+    drawSmallCaps(ctx, 'SELAMAT', 405, 29, COLORS.roseDark, 10);
     ctx.save();
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = COLORS.rose;
     ctx.font = 'italic 112px Georgia, serif';
-    ctx.fillText('Hari Ibu', WIDTH / 2, 770);
+    ctx.fillText('Hari Ibu', WIDTH / 2, 525);
     ctx.restore();
 
-    drawDivider(ctx, 885);
+    drawDivider(ctx, 635);
     ctx.save();
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = '#806b63';
-    ctx.font = 'italic 43px Georgia, serif';
-    ctx.fillText('Untuk Mom,', WIDTH / 2, 1000);
+    ctx.font = 'italic 42px Georgia, serif';
+    ctx.fillText('Untuk Mom,', WIDTH / 2, 735);
     ctx.fillStyle = COLORS.roseDark;
     ctx.font = '48px Georgia, serif';
-    ctx.fillText('Christina Ifon', WIDTH / 2, 1068);
+    ctx.fillText('Christina Ifon', WIDTH / 2, 800);
     ctx.restore();
 
-    let y = drawWrappedParagraph(ctx,
+    let y = drawBodyParagraph(ctx,
       'Terima kasih untuk kasih sayang, perhatian, kesabaran, dan doa yang selalu Mom berikan. Mungkin aku tidak selalu pandai mengungkapkan rasa terima kasih, atau menunjukkan betapa berartinya semua itu bagiku.',
-      1190, { font: '23px Georgia, serif', maxWidth: 770, lineHeight: 38 });
-    y += 23;
-    y = drawWrappedParagraph(ctx,
+      925, { font: '33px Georgia, serif', maxWidth: 820, x: 130, lineHeight: 49, color: '#705c56' });
+    y += 28;
+    y = drawBodyParagraph(ctx,
       'Aku tahu tidak semua hal harus diucapkan dengan kata-kata. Tapi hari ini, aku ingin Mom tahu bahwa aku bersyukur punya Mom. Semoga Mom selalu diberi kesehatan, kebahagiaan, ketenangan, dan banyak alasan untuk tersenyum.',
-      y, { font: '23px Georgia, serif', maxWidth: 770, lineHeight: 38 });
+      y, { font: '33px Georgia, serif', maxWidth: 820, x: 130, lineHeight: 49, color: '#705c56' });
 
+    const closingY = Math.min(y + 76, 1535);
     ctx.save();
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = COLORS.roseDark;
     ctx.font = 'italic 43px Georgia, serif';
-    ctx.fillText('Aku sayang Mom.  ♡', WIDTH / 2, 1585);
+    ctx.fillText('Aku sayang Mom.  ♡', WIDTH / 2, closingY);
     ctx.fillStyle = '#8b786f';
-    ctx.font = 'italic 25px Georgia, serif';
-    ctx.fillText('Dengan cinta,', WIDTH / 2, 1690);
+    ctx.font = 'italic 27px Georgia, serif';
+    ctx.fillText('Dengan cinta,', WIDTH / 2, closingY + 93);
     ctx.fillStyle = COLORS.ink;
-    ctx.font = '32px Georgia, serif';
-    ctx.fillText('Guido Bryan Nugroho', WIDTH / 2, 1740);
+    ctx.font = '34px Georgia, serif';
+    ctx.fillText('Guido Bryan Nugroho', WIDTH / 2, closingY + 145);
     ctx.restore();
 
-    drawSmallCaps(ctx, 'MADE WITH LOVE  ·  MOMENT', 1825, 15, '#9a8277', 4);
+    drawSmallCaps(ctx, 'MADE WITH LOVE  ·  MOMENT', 1820, 16, '#9a8277', 4);
     return canvas;
   }
 
