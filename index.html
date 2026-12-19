@@ -106,18 +106,21 @@
       </div>
       <div class="letter-modal" id="letterModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
         <div class="letter-modal-backdrop" data-close-letter></div>
-        <article class="letter-paper-full">
+        <article class="letter-paper-full" id="letterPaperFull" tabindex="-1">
+          <div class="letter-scroll-progress" aria-hidden="true"><span id="letterScrollProgress"></span></div>
           <button class="modal-close" type="button" data-close-letter aria-label="Tutup surat">×</button>
-          <p class="eyebrow">A LETTER FROM THE HEART</p>
-          <h2 id="letterTitle">Dear <em>Mom,</em></h2>
-          <div class="letter-body">
-            <p>Selamat Hari Ibu, Mom.</p>
-            <p>Terima kasih untuk kasih sayang, perhatian, kesabaran, dan doa yang selalu Mom berikan. Mungkin aku tidak selalu pandai mengungkapkan rasa terima kasih, atau menunjukkan betapa berartinya semua itu bagiku.</p>
-            <p>Aku tahu tidak semua hal harus diucapkan dengan kata-kata. Tapi hari ini, aku ingin Mom tahu bahwa aku bersyukur punya Mom. Semoga Mom selalu diberi kesehatan, kebahagiaan, ketenangan, dan banyak alasan untuk tersenyum.</p>
-            <p>Maaf kalau aku masih sering punya banyak kekurangan. Aku akan terus belajar menjadi lebih baik.</p>
-            <p class="letter-signoff">Aku sayang Mom. <span>♡</span></p>
+          <div class="letter-paper-content">
+            <p class="eyebrow letter-eyebrow">A LETTER FROM THE HEART</p>
+            <h2 id="letterTitle">Dear <em>Mom,</em></h2>
+            <p class="letter-scroll-cue" aria-hidden="true">A LITTLE NOTE FOR YOU <span>↓</span></p>
+            <div class="letter-body">
+              <p class="letter-line" style="--line-order: 0">Selamat Hari Ibu, Mom.</p>
+              <p class="letter-line" style="--line-order: 1">Terima kasih untuk kasih sayang, perhatian, kesabaran, dan doa yang selalu Mom berikan. Mungkin aku tidak selalu pandai mengungkapkan rasa terima kasih, atau menunjukkan betapa berartinya semua itu bagiku.</p>
+              <p class="letter-line" style="--line-order: 2">Aku tahu tidak semua hal harus diucapkan dengan kata-kata. Tapi hari ini, aku ingin Mom tahu bahwa aku bersyukur punya Mom. Semoga Mom selalu diberi kesehatan, kebahagiaan, ketenangan, dan banyak alasan untuk tersenyum.</p>
+              <p class="letter-signoff letter-line" style="--line-order: 3">Aku sayang Mom. <span>♡</span></p>
+            </div>
+            <div class="letter-bottom-ornament" aria-hidden="true"><span>—</span> ✧ <span>—</span></div>
           </div>
-          <p class="letter-from">Dengan cinta,<br><strong>Guido Bryan Nugroho</strong></p>
           <span class="letter-modal-flower" aria-hidden="true">✳</span>
         </article>
       </div>

@@ -6,10 +6,14 @@ Website ucapan Hari Ibu dari **Guido Bryan Nugroho** untuk **Mom — Christina I
 
 - Welcome screen dan landing page bertema floral yang elegan.
 - Ilustrasi buket bunga berbasis SVG (tidak memakai foto pribadi).
-- Kartu ucapan singkat dan surat digital dengan amplop interaktif.
+- Kartu ucapan singkat dan surat digital dengan animasi amplop terbuka, kertas terbentang, tulisan muncul berurutan, dan area surat yang bisa di-scroll.
 - Pesan kejutan sederhana.
 - Tombol **Simpan kartu ucapan** yang membuat file PNG portrait berukuran tepat **1080 × 1920 piksel (rasio 9:16)**.
 - Responsive untuk desktop dan ponsel.
+
+## Pembaruan pengalaman surat
+
+Saat amplop diketuk, tutup amplop terbuka lalu kertas surat terangkat dan terbentang. Isi surat muncul berurutan, dan indikator di bagian atas kertas mengikuti posisi scroll. Isi surat menggunakan teks persis yang diberikan untuk Mom.
 
 ## Menjalankan secara lokal
 

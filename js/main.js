@@ -21,28 +21,67 @@
   // external script is delayed or unavailable on a freshly deployed Pages site.
   openExperience?.addEventListener('click', startExperience);
 
+  const letterPaperFull = document.getElementById('letterPaperFull');
+  const letterScrollProgress = document.getElementById('letterScrollProgress');
+  let letterOpenTimers = [];
+
+  function clearLetterTimers() {
+    letterOpenTimers.forEach(window.clearTimeout);
+    letterOpenTimers = [];
+  }
+
+  function updateLetterScrollProgress() {
+    if (!letterPaperFull || !letterScrollProgress) return;
+    const maxScroll = letterPaperFull.scrollHeight - letterPaperFull.clientHeight;
+    const progress = maxScroll > 0 ? letterPaperFull.scrollTop / maxScroll : 1;
+    letterScrollProgress.style.transform = `scaleX(${Math.min(1, Math.max(0, progress))})`;
+  }
+
   function openLetter() {
-    envelopeButton.classList.add('is-open');
+    if (!envelopeButton || !letterModal || envelopeButton.classList.contains('is-opening')) return;
+    clearLetterTimers();
+    envelopeButton.classList.add('is-opening', 'is-open');
+    envelopeButton.disabled = true;
     envelopeButton.setAttribute('aria-expanded', 'true');
-    envelopeHint.textContent = 'SURAT KECIL KHUSUS UNTUK MOM';
-    window.setTimeout(() => {
+    envelopeHint.textContent = 'MOMEN SPESIAL UNTUK MOM…';
+
+    // Step 1: the envelope flap opens and the paper slides out.
+    letterOpenTimers.push(window.setTimeout(() => {
       letterModal.classList.add('is-visible');
       letterModal.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
-      letterModal.querySelector('.modal-close')?.focus();
-    }, 520);
+      letterPaperFull.scrollTop = 0;
+      updateLetterScrollProgress();
+    }, 720));
+
+    // Step 2: the small sheet unfolds into a full letter.
+    letterOpenTimers.push(window.setTimeout(() => {
+      letterModal.classList.add('is-unfolded');
+    }, 860));
+
+    // Step 3: the writing appears in order, one paragraph after another.
+    letterOpenTimers.push(window.setTimeout(() => {
+      letterModal.classList.add('is-written');
+      letterPaperFull?.focus({ preventScroll: true });
+      updateLetterScrollProgress();
+    }, 1900));
   }
 
   function closeLetter() {
-    letterModal.classList.remove('is-visible');
+    clearLetterTimers();
+    letterModal.classList.remove('is-visible', 'is-unfolded', 'is-written');
     letterModal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
-    envelopeButton.classList.remove('is-open');
+    envelopeButton.classList.remove('is-open', 'is-opening');
+    envelopeButton.disabled = false;
     envelopeButton.setAttribute('aria-expanded', 'false');
     envelopeHint.textContent = 'KLIK AMPLOP UNTUK MEMBUKA SURAT';
+    letterScrollProgress && (letterScrollProgress.style.transform = 'scaleX(0)');
+    envelopeButton.focus({ preventScroll: true });
   }
 
   envelopeButton?.addEventListener('click', openLetter);
+  letterPaperFull?.addEventListener('scroll', updateLetterScrollProgress, { passive: true });
   letterModal?.querySelectorAll('[data-close-letter]').forEach((element) => {
     element.addEventListener('click', closeLetter);
   });
