@@ -26,6 +26,20 @@ button { font: inherit; }
 .section-wrap { width: min(1160px, calc(100% - 64px)); margin-inline: auto; }
 .eyebrow { margin: 0 0 22px; color: var(--rose-dark); font-size: 10px; font-weight: 700; letter-spacing: .2em; line-height: 1.5; }
 
+/* Sequential falling-heart surprise */
+.heart-rain { position: fixed; inset: 0; z-index: 120; overflow: hidden; pointer-events: none; visibility: hidden; }
+.heart-rain.is-active { visibility: visible; }
+.falling-heart { position: absolute; top: -12vh; display: block; color: var(--rose); font-size: var(--size, 28px); line-height: 1; opacity: 0; text-shadow: 0 5px 16px rgba(160, 83, 105, .16); will-change: transform, opacity; animation: heart-fall var(--duration, 4.5s) cubic-bezier(.22,.61,.36,1) var(--delay, 0s) both; }
+.falling-heart:nth-child(3n) { color: #d69aa6; }
+.falling-heart:nth-child(3n + 1) { color: #b96d7d; }
+@keyframes heart-fall {
+  0% { transform: translate3d(0, -8vh, 0) rotate(-18deg) scale(.65); opacity: 0; }
+  9% { opacity: .95; }
+  45% { transform: translate3d(calc(var(--drift, 24px) * .45), 48vh, 0) rotate(16deg) scale(1); opacity: .9; }
+  82% { opacity: .9; }
+  100% { transform: translate3d(var(--drift, 24px), 115vh, 0) rotate(46deg) scale(.82); opacity: 0; }
+}
+
 /* Welcome screen */
 .welcome-screen { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 22px; text-align: center; background: radial-gradient(ellipse at 50% 44%, #fffaf5 0%, #f7eae4 55%, #eddbd5 100%); transition: opacity .85s ease, visibility .85s ease, transform .85s ease; overflow: hidden; }
 .welcome-screen.is-hidden { opacity: 0; visibility: hidden; transform: scale(1.025); pointer-events: none; }
@@ -237,6 +251,7 @@ button { font: inherit; }
   .card-preview { width: min(82vw, 300px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
+  .falling-heart { animation-duration: 1.2s !important; }
 }

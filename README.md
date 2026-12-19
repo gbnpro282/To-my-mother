@@ -1,6 +1,6 @@
 # MOMENT — Mother's Day Experience
 
-Website ucapan Hari Ibu untuk **Mom — Christina Ifon**. Dibuat menggunakan HTML, CSS, dan JavaScript murni; tidak membutuhkan backend, database, package manager, atau proses build.
+Website ucapan Hari Ibu dari **Guido Bryan Nugroho** untuk **Mom — Christina Ifon**. Dibuat menggunakan HTML, CSS, dan JavaScript murni; tidak membutuhkan backend, database, package manager, atau proses build.
 
 ## Fitur
 

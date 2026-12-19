@@ -10,6 +10,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 </head>
 <body>
+  <div class="heart-rain" id="heartRain" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
 
   <div class="welcome-screen" id="welcomeScreen">
@@ -28,7 +29,7 @@
     <p class="eyebrow welcome-eyebrow">A LITTLE SOMETHING, MADE WITH LOVE</p>
     <h1>Untuk <em>Mom</em></h1>
     <p class="welcome-copy">Ada hal-hal yang kadang sulit diucapkan.<br>Hari ini, aku ingin menyampaikannya lewat halaman kecil ini.</p>
-    <button class="button button-dark" id="openExperience" type="button" onclick="document.getElementById('welcomeScreen').classList.add('is-hidden'); document.body.classList.add('experience-open');">Buka kejutan <span aria-hidden="true">↗</span></button>
+    <button class="button button-dark" id="openExperience" type="button" onclick="document.getElementById('welcomeScreen').classList.add('is-hidden'); document.body.classList.add('experience-open');">Lihat halaman untuk Mom <span aria-hidden="true">↗</span></button>
     <p class="welcome-note">Dibuat khusus untuk Christina Ifon</p>
   </div>
 
@@ -116,19 +117,19 @@
             <p>Maaf kalau aku masih sering punya banyak kekurangan. Aku akan terus belajar menjadi lebih baik.</p>
             <p class="letter-signoff">Aku sayang Mom. <span>♡</span></p>
           </div>
-          <p class="letter-from">Dengan cinta,<br><strong>Anakmu</strong></p>
+          <p class="letter-from">Dengan cinta,<br><strong>Guido Bryan Nugroho</strong></p>
           <span class="letter-modal-flower" aria-hidden="true">✳</span>
         </article>
       </div>
     </section>
 
-    <section class="final-message section-wrap">
+    <section class="final-message section-wrap" id="last-surprise">
       <div class="final-decoration" aria-hidden="true"><span>✳</span><span>✧</span><span>✳</span></div>
-      <p class="eyebrow reveal">03 / ONE LAST THING</p>
-      <h2 class="reveal">Tidak harus ada<br>hari khusus untuk<br><em>menyayangi Mom.</em></h2>
-      <p class="final-copy reveal">Tapi semoga halaman kecil ini bisa menjadi pengingat bahwa Mom selalu punya tempat istimewa di hatiku.</p>
-      <button class="button button-rose reveal" id="surpriseButton" type="button">Kirim peluk dari jauh <span aria-hidden="true">♡</span></button>
-      <p class="surprise-note" id="surpriseNote" aria-live="polite">Satu peluk virtual khusus untuk Mom. Semoga hari ini terasa hangat. ♡</p>
+      <p class="eyebrow reveal">03 / PESAN TERAKHIR UNTUK MOM</p>
+      <h2 class="reveal">Mom, ada satu<br>kejutan kecil<br><em>khusus untuk Mom.</em></h2>
+      <p class="final-copy reveal">Terima kasih untuk semua kasih sayang dan hal baik yang Mom berikan. Sebelum Mom menutup halaman ini, ada kejutan kecil yang sudah disiapkan dengan penuh cinta.</p>
+      <button class="button button-rose reveal" id="surpriseButton" type="button">Buka kejutan <span aria-hidden="true">♡</span></button>
+      <p class="surprise-note" id="surpriseNote" aria-live="polite">Semoga Mom selalu sehat, bahagia, dan merasa disayangi. Selamat Hari Ibu, Mom! ♡</p>
     </section>
 
     <section class="card-section" id="save-card">
@@ -154,7 +155,7 @@
               <span class="preview-message">Terima kasih untuk kasih sayang, perhatian, dan doa yang selalu menguatkan. Aku bersyukur punya Mom.</span>
               <span class="preview-wish">Semoga Mom selalu sehat, bahagia, dan dikelilingi banyak hal baik.</span>
               <span class="preview-love">Aku sayang Mom. ♡</span>
-              <span class="preview-signature">Dengan cinta,<br><b>Anakmu</b></span>
+              <span class="preview-signature">Dengan cinta,<br><b>Guido Bryan Nugroho</b></span>
               <span class="preview-bottom-mark">MADE WITH LOVE · MOMENT</span>
             </div>
           </div>
@@ -164,7 +165,7 @@
     </section>
   </main>
 
-  <footer class="site-footer"><a class="wordmark footer-wordmark" href="#home"><span class="wordmark-mark">m.</span><span>MOMENT</span></a><p>Dibuat dengan sepenuh hati, untuk Mom — Christina Ifon.</p><a href="#home" class="back-top">Kembali ke atas ↑</a></footer>
+  <footer class="site-footer"><a class="wordmark footer-wordmark" href="#home"><span class="wordmark-mark">m.</span><span>MOMENT</span></a><p>Dari Guido Bryan Nugroho, dengan sepenuh hati untuk Mom — Christina Ifon.</p><a href="#home" class="back-top">Kembali ke atas ↑</a></footer>
 
   <script src="js/card.js"></script>
   <script src="js/main.js"></script>

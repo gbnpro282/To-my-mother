@@ -8,6 +8,7 @@
   const envelopeHint = document.getElementById('envelopeHint');
   const surpriseButton = document.getElementById('surpriseButton');
   const surpriseNote = document.getElementById('surpriseNote');
+  const heartRain = document.getElementById('heartRain');
 
   function startExperience() {
     if (!welcomeScreen) return;
@@ -49,15 +50,41 @@
     if (event.key === 'Escape' && letterModal.classList.contains('is-visible')) closeLetter();
   });
 
+  function startHeartRain() {
+    if (!heartRain) return;
+
+    // Clear any old hearts before starting a fresh, one-by-one cascade.
+    heartRain.replaceChildren();
+    heartRain.classList.add('is-active');
+
+    const positions = [7, 19, 31, 43, 55, 67, 79, 91, 13, 25, 37, 49, 61, 73, 85, 97,
+      4, 16, 28, 40, 52, 64, 76, 88];
+    const symbols = ['♥', '♡', '♥', '♡'];
+
+    positions.forEach((position, index) => {
+      const heart = document.createElement('span');
+      heart.className = 'falling-heart';
+      heart.textContent = symbols[index % symbols.length];
+      heart.style.left = `${position}%`;
+      heart.style.setProperty('--delay', `${index * 0.13}s`);
+      heart.style.setProperty('--duration', `${3.9 + (index % 4) * 0.35}s`);
+      heart.style.setProperty('--drift', `${(index % 2 === 0 ? 1 : -1) * (18 + (index % 5) * 9)}px`);
+      heart.style.setProperty('--size', `${22 + (index % 4) * 7}px`);
+      heartRain.appendChild(heart);
+
+      heart.addEventListener('animationend', () => heart.remove(), { once: true });
+    });
+
+    window.setTimeout(() => heartRain.classList.remove('is-active'), 7200);
+  }
+
   surpriseButton?.addEventListener('click', () => {
-    if (surpriseNote) {
-      surpriseNote.classList.add('is-visible');
-      surpriseNote.textContent = 'Peluk virtual terkirim untuk Mom. Semoga hari ini terasa hangat. ♡';
-    }
-    surpriseButton.textContent = 'Peluk terkirim ♡';
+    startHeartRain();
+    if (surpriseNote) surpriseNote.classList.add('is-visible');
+    surpriseButton.innerHTML = 'Kejutan untuk Mom terbuka <span aria-hidden="true">♡</span>';
     surpriseButton.disabled = true;
     surpriseButton.setAttribute('aria-pressed', 'true');
-    surpriseButton.style.opacity = '.82';
+    surpriseButton.style.opacity = '.86';
   });
 
   // Reveal sections as they enter the viewport. The fallback keeps content visible

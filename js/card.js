@@ -231,7 +231,7 @@
     ctx.fillText('Dengan cinta,', WIDTH / 2, 1645);
     ctx.fillStyle = COLORS.ink;
     ctx.font = '34px Georgia, serif';
-    ctx.fillText('Anakmu', WIDTH / 2, 1695);
+    ctx.fillText('Guido Bryan Nugroho', WIDTH / 2, 1695);
     ctx.restore();
 
     drawSmallCaps(ctx, 'MADE WITH LOVE  ·  MOMENT', 1795, 15, '#9a8277', 4);
